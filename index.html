@@ -235,11 +235,19 @@
   .ff-option[data-ff-group="checker"] { --accent: #a855f7; --accent-soft: rgba(168,85,247,.16); }
   .ff-option[data-ff-group="playercard"] { --accent: #ff5a3c; --accent-soft: rgba(255,90,60,.16); }
   .ff-option[data-ff-group="faq"] { --accent: #38d6ff; --accent-soft: rgba(56,214,255,.15); }
-  .ff-option.faq-open { border-color: var(--accent); }
+  .ff-option[data-ff-group="offer-coupon"] { --accent: #ffb400; --accent-soft: rgba(255,180,0,.16); }
+  .ff-option[data-ff-group="offer-spin"] { --accent: #ff5a7a; --accent-soft: rgba(255,90,122,.15); }
+  .ff-option[data-ff-group="offer-refer"] { --accent: #2ee6a8; --accent-soft: rgba(46,230,168,.14); }
+  .ff-option.faq-open, .ff-option.offer-open { border-color: var(--accent); }
   .faq-panel { margin-top: 14px; animation: packIn .25s ease; }
   .faq-panel[hidden] { display: none; }
-  @media (prefers-reduced-motion: reduce) { .faq-panel { animation: none; } }
-  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go, .ff-option[data-ff-group="playercard"] .opt-go { color: #fff; }
+  /* Offers & Benefits, like Free Fire Bangladesh: full-width option
+     cards; the tapped offer opens in a panel under its card. */
+  .offer-panel { grid-column: span 6; animation: packIn .25s ease; }
+  .offer-panel[hidden] { display: none; }
+  .offer-panel .x-card > :first-child { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .faq-panel, .offer-panel { animation: none; } }
+  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go, .ff-option[data-ff-group="playercard"] .opt-go, .ff-option[data-ff-group="offer-spin"] .opt-go { color: #fff; }
   .pack-panel { animation: packIn .25s ease; }
   @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (max-width: 767px) {
@@ -249,6 +257,7 @@
     .ff-option.third { grid-column: span 1; }
     .ff-option.third[data-ff-group="like"] { grid-column: span 2; }
     .ff-option.full { grid-column: span 2; }
+    .offer-panel { grid-column: span 2; }
     .ff-option .opt-icon { width: 46px; height: 46px; font-size: 24px; border-radius: 13px; }
     .ff-option h3 { font-size: 18px; }
     .ff-option.third h3 { font-size: 16.5px; }
@@ -1819,6 +1828,207 @@
     .menu-panel { width: min(330px, calc(100vw - 20px)); max-height: calc(100dvh - 140px); }
   }
   @media (prefers-reduced-motion: reduce) { .menu-bars i { transition: none; } }
+
+  /* ============================================================
+     Free Tools polish: FF ID Checker + Player Card Maker
+     homepage option cards and their inner pages, organized.
+     ============================================================ */
+  /* ----- Homepage tool option cards ----- */
+  .ff-option.tool-option {
+    padding: 24px; border-radius: 22px; gap: 9px;
+    background:
+      radial-gradient(420px 220px at 100% -10%, var(--accent-soft), transparent 65%),
+      linear-gradient(155deg, var(--accent-soft), rgba(255,255,255,.025) 55%),
+      linear-gradient(180deg, #20124f, #170c3a);
+    border: 1.5px solid rgba(255,255,255,.14); border-bottom: 3px solid var(--accent);
+    box-shadow: 0 18px 42px rgba(0,0,0,.32);
+  }
+  .ff-option.tool-option::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 4px; pointer-events: none;
+    background: linear-gradient(90deg, var(--accent), transparent 72%);
+  }
+  .ff-option.tool-option::after {
+    width: 190px; height: 190px; right: -88px; top: -104px; opacity: .16;
+    box-shadow: 0 0 0 30px rgba(255,255,255,.035), 0 0 0 62px rgba(255,255,255,.025);
+  }
+  .ff-option.tool-option:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+  .tool-option .opt-icon.tool-icon {
+    width: 60px; height: 60px; border-radius: 18px; border: 0; color: #fff;
+    background: linear-gradient(150deg, #c084fc, #7c3aed);
+    box-shadow: 0 12px 28px rgba(124,58,237,.45);
+  }
+  .tool-option[data-ff-group="playercard"] .opt-icon.tool-icon {
+    background: linear-gradient(150deg, #ff8a45, #e62e1b);
+    box-shadow: 0 12px 28px rgba(230,46,27,.42);
+  }
+  .tool-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; position: relative; z-index: 1; }
+  .tool-option .opt-count.tool-free {
+    color: #0d3b22; background: linear-gradient(180deg, #7ee2a8, #2ee6a8);
+    border: 0; font-weight: 900; letter-spacing: .05em; padding: 5px 12px;
+  }
+  .tool-nopass {
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;
+    color: #e9d5ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+  }
+  .tool-option[data-ff-group="playercard"] .tool-nopass { color: #ffd9c9; }
+  .tool-option h3 { font-size: clamp(21px, 2.6vw, 26px); font-weight: 900; margin-top: 6px; }
+  .tool-option .opt-sub { font-size: 15px; line-height: 1.65; }
+  .tool-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; position: relative; z-index: 1; }
+  .tool-chips span {
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    color: #fff; background: var(--accent-soft); border: 1px solid var(--accent);
+  }
+  .tool-option .opt-foot { padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); margin-top: auto; }
+  .tool-option .opt-from strong { font-size: 24px; }
+  .tool-option .opt-go {
+    min-height: 44px; padding: 0 18px; font-size: 15px; gap: 7px;
+    background: linear-gradient(90deg, #a855f7, #7c3aed); color: #fff;
+    box-shadow: 0 10px 24px rgba(124,58,237,.4);
+  }
+  .tool-option[data-ff-group="playercard"] .opt-go {
+    background: linear-gradient(90deg, #ff5a3c, #ff8a00);
+    box-shadow: 0 10px 24px rgba(230,80,20,.4);
+  }
+  .tool-arrow { display: inline-block; transition: transform .15s ease; }
+  .tool-option:hover .tool-arrow { transform: translateX(4px); }
+  body.light .ff-option.tool-option {
+    background:
+      radial-gradient(420px 220px at 100% -10%, var(--accent-soft), transparent 65%),
+      linear-gradient(155deg, var(--accent-soft), rgba(255,255,255,.5) 58%), #fff;
+    border-color: #e3ddf5; border-bottom-color: var(--accent);
+    box-shadow: 0 16px 38px rgba(80,60,180,.12);
+  }
+  body.light .tool-nopass { color: #5b5178; background: #f3efff; border-color: #e3ddf5; }
+  body.light .tool-option[data-ff-group="playercard"] .tool-nopass { color: #9a3d1e; background: #fff1e8; border-color: #ffd9c4; }
+  body.light .tool-chips span { color: #4c4468; }
+  body.light .tool-option .opt-foot { border-top-color: #ece5fa; }
+  @media (max-width: 767px) {
+    .ff-option.tool-option { padding: 19px; border-radius: 19px; }
+    .tool-option .opt-icon.tool-icon { width: 52px; height: 52px; border-radius: 15px; }
+    .tool-option h3 { font-size: 20px; }
+    .tool-nopass { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tool-arrow { transition: none; }
+    .tool-option:hover .tool-arrow { transform: none; }
+  }
+
+  /* ----- Inner tool pages: shared header ----- */
+  .checker-view { background: radial-gradient(760px 380px at 50% -80px, rgba(168,85,247,.20), transparent 70%), linear-gradient(180deg, #fdfcff 0%, #f6f2ff 340px, #fdfcff 900px); }
+  .pc-view { background: radial-gradient(760px 380px at 50% -80px, rgba(255,122,69,.20), transparent 70%), linear-gradient(180deg, #fffaf7 0%, #fff1e8 340px, #fdfcff 900px); }
+  .tool-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .tool-topbar .fft-crumbs { justify-content: flex-end; flex: 1 1 auto; }
+  .tool-back {
+    display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 16px;
+    border-radius: 999px; background: #fff; border: 1.5px solid #ddd0f7; color: #6d28d9;
+    font-weight: 800; font-size: 14px; font-family: "Hind Siliguri", "Inter", sans-serif;
+    box-shadow: 0 8px 20px rgba(109,40,217,.10);
+  }
+  .tool-back:hover { border-color: #a855f7; background: #f6f0ff; }
+  .pc-view .tool-back { border-color: #ffd2b8; color: #c2370f; box-shadow: 0 8px 20px rgba(214,61,23,.10); }
+  .pc-view .tool-back:hover { border-color: #ff5a3c; background: #fff4ec; }
+  .fft-pill { display: table; font-weight: 800; letter-spacing: .03em; border: 1px solid #e2d4fb; }
+  .pc-inner .fft-pill { border-color: #ffd9c4; }
+  .fft-inner h1, .pc-inner h1 {
+    font-family: "Inter", "Hind Siliguri", sans-serif; font-weight: 900; letter-spacing: -.01em;
+    font-size: clamp(28px, 5.2vw, 42px);
+  }
+  .checker-view .tool-grad { background: linear-gradient(90deg, #9333ea, #db2777); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pc-view .tool-grad { background: linear-gradient(90deg, #e62e1b, #ff8a00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fft-lead { font-family: "Hind Siliguri", "Inter", sans-serif; font-size: 16px; }
+  .fft-byline { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .fft-byline img { width: 24px; height: 24px; border-radius: 7px; object-fit: cover; border: 1.5px solid #ffb400; display: block; }
+
+  /* ----- Inner tool pages: main card ----- */
+  .fft-card, .pc-card { position: relative; overflow: hidden; border-radius: 26px; }
+  .fft-card::before, .pc-card::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 5px; pointer-events: none;
+    background: linear-gradient(90deg, #a855f7, #db2777, #ffb400);
+  }
+  .pc-card::before { background: linear-gradient(90deg, #e62e1b, #ff5a3c, #ffb400); }
+  .fft-card-head h2, .fft-need-text h2, .fft-how h2 {
+    font-family: "Inter", "Hind Siliguri", sans-serif; font-weight: 900; letter-spacing: -.01em;
+  }
+  .fft-card-head h2 { font-size: 22px; }
+  .fft-card-head p { font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .fft-panel, .pc-panel { border-radius: 20px; box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+  .fft-card .modes button { font-weight: 800; font-family: "Hind Siliguri", "Inter", sans-serif; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+  .fft-card .modes button:hover { border-color: #a855f7; color: #6d28d9; }
+  .fft-card .modes button[aria-pressed="true"] { box-shadow: 0 8px 20px rgba(124,58,237,.32); }
+  .fft-submit, .pc-submit { transition: filter .15s ease, transform .15s ease; }
+  .fft-submit:hover, .pc-submit:hover { transform: translateY(-1px); }
+  .fft-trust > div { transition: border-color .15s ease, transform .15s ease; }
+  .fft-trust > div:hover { border-color: #c9b3f5; transform: translateY(-2px); }
+  .fft-trust strong, .fft-trust span { font-family: "Hind Siliguri", "Inter", sans-serif; }
+
+  /* Cross-tool + diamond banners under the main card */
+  .fft-need.tool-cross-checker { background: linear-gradient(120deg, #f3eaff, #ffeef6 70%); border-color: #e2d4fb; }
+  .fft-need.tool-cross-checker .fft-need-ic { background: linear-gradient(150deg, #c084fc, #7c3aed); box-shadow: 0 10px 24px rgba(124,58,237,.35); }
+  .fft-need.tool-cross-checker .fft-need-btn { background: linear-gradient(90deg, #a855f7, #7c3aed); box-shadow: 0 12px 28px rgba(124,58,237,.35); }
+  .fft-need.tool-cross-card { background: linear-gradient(120deg, #fff0e6, #ffeef6 75%); border-color: #ffd9c4; }
+  .fft-need.tool-cross-card .fft-need-ic { background: linear-gradient(150deg, #ff7a45, #e62e1b); box-shadow: 0 10px 24px rgba(230,46,27,.32); }
+  .fft-need.tool-cross-card .fft-need-kicker { color: #d63d17; }
+  .fft-need.tool-cross-card .fft-need-btn { background: linear-gradient(90deg, #ff5a3c, #ff8a00); box-shadow: 0 12px 28px rgba(230,80,20,.35); }
+
+  /* Checker: how-to section + result card */
+  .fft-how h2 { position: relative; padding-left: 16px; }
+  .fft-how h2::before { content: ""; position: absolute; left: 0; top: .14em; bottom: .14em; width: 5px; border-radius: 3px; background: linear-gradient(180deg, #a855f7, #db2777); }
+  .fft-how-sub { margin: 8px 0 0 16px; color: #6d6486; font-size: 14.5px; line-height: 1.6; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .fft-how-card { border-top: 3px solid #e2d4fb; transition: border-color .15s ease, transform .15s ease; }
+  .fft-how-card:hover { border-color: #c9b3f5; border-top-color: #a855f7; transform: translateY(-2px); }
+  .fft-result .card { border-radius: 20px; }
+  .fft-result .card-head { background: linear-gradient(120deg, #1d0b45, #3b1470 60%, #5b21b6); }
+  .fft-result .level-box { background: linear-gradient(180deg, #ffc233, #ff8a00); }
+  .fft-result .key-grid { background: rgba(13,6,37,.45); }
+  .fft-result .group h4::before, .fft-result .statsec h4::before { background: linear-gradient(180deg, #a855f7, #db2777); }
+  .fft-result .full-nav button:hover { border-color: #a855f7; background: #f3eaff; }
+  .fft-result .ghost-btn { border-radius: 999px; font-weight: 700; }
+  .fft-result .ghost-btn:hover { border-color: #a855f7; color: #6d28d9; }
+
+  /* Player Card Maker: numbered steps, pickers, preview frame */
+  .pc-step-head { display: flex; align-items: center; gap: 13px; margin: 24px 0 12px; }
+  .pc-step-head:first-of-type { margin-top: 20px; }
+  .pc-step-num {
+    display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 12px;
+    background: linear-gradient(150deg, #ff7a45, #e62e1b); color: #fff; font-weight: 900; font-size: 16px;
+    box-shadow: 0 8px 20px rgba(230,46,27,.32);
+  }
+  .pc-step-head strong { display: block; font-size: 16.5px; font-weight: 900; color: #2a1408; line-height: 1.3; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .pc-step-head span.pc-step-sub { display: block; margin-top: 1px; color: #8a6a58; font-size: 13.5px; line-height: 1.5; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .pc-step-size {
+    margin-left: auto; flex: 0 0 auto; padding: 5px 12px; border-radius: 999px;
+    background: #ffe9df; border: 1px solid #ffd2b8; color: #c2370f;
+    font-size: 12px; font-weight: 900; letter-spacing: .04em; white-space: nowrap;
+  }
+  .pc-card .pc-panel { margin-top: 0; }
+  .pc-bg-btn { min-height: 68px; border-radius: 16px; padding: 10px 12px; transition: transform .15s ease, box-shadow .15s ease; }
+  .pc-bg-btn:hover { transform: translateY(-2px); }
+  .pc-bg-btn[aria-pressed="true"]::after {
+    content: "✓"; position: absolute; top: 7px; right: 7px; display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #d63d17;
+    font-size: 13px; font-weight: 900; text-shadow: none; box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  }
+  .pc-style-btn { transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease; }
+  .pc-style-btn:hover { border-color: #ff5a3c; color: #c2370f; transform: translateY(-1px); }
+  .pc-style-btn[aria-pressed="true"]:hover { color: #fff; }
+  .pc-preview-wrap {
+    margin-top: 0; padding: clamp(10px, 2.4vw, 16px); border-radius: 24px;
+    background: rgba(255,255,255,.65); border: 1px solid #ffdfcc;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 38px rgba(214,61,23,.10);
+  }
+  .pc-hint {
+    padding: 13px 16px; border-radius: 14px; text-align: left;
+    background: rgba(255,255,255,.65); border: 1px solid #ffdfcc; color: #7a5a48;
+  }
+  @media (max-width: 640px) {
+    .tool-topbar .fft-crumbs { justify-content: flex-start; }
+    .fft-trust > div:hover, .fft-how-card:hover, .pc-bg-btn:hover { transform: none; }
+    .pc-step-size { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fft-submit, .pc-submit, .fft-trust > div, .fft-how-card, .pc-bg-btn, .pc-style-btn { transition: none; }
+    .fft-submit:hover, .pc-submit:hover, .fft-trust > div:hover, .fft-how-card:hover, .pc-style-btn:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
@@ -1911,65 +2121,91 @@
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
-      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>পছন্দের অপশনে ক্লিক করুন — শুধু সেই প্যাকেজগুলোই দেখাবে। UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
+      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>ফ্রি টুল দিয়ে UID চেক করুন ও প্লেয়ার কার্ড বানান — প্যাকেজ অপশনে ক্লিক করলে শুধু সেই প্যাকেজগুলোই দেখাবে, UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
       <div class="ff-options">
-        <button class="ff-option full" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🔍</span><span class="opt-count">Free Tool</span></span>
+        <button class="ff-option wide tool-option" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
+          <span class="opt-top">
+            <span class="opt-icon tool-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+            <span class="tool-badges"><span class="opt-count tool-free">100% FREE</span><span class="tool-nopass">পাসওয়ার্ড লাগবে না</span></span>
+          </span>
           <h3>FF ID Checker</h3>
           <p class="opt-sub">UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ড চেক করুন — টপ-আপের আগে সঠিক অ্যাকাউন্ট মিলিয়ে নিন।</p>
-          <span class="opt-foot"><span class="opt-from"><strong>Free</strong></span><span class="opt-go">UID চেক করুন →</span></span>
+          <span class="tool-chips" aria-hidden="true"><span>প্লেয়ারের নাম</span><span>লেভেল ও লাইক</span><span>BR · CS র‍্যাংক</span><span>গিল্ড তথ্য</span></span>
+          <span class="opt-foot"><span class="opt-from"><strong>Free</strong> · সব সার্ভার</span><span class="opt-go">UID চেক করুন <span class="tool-arrow" aria-hidden="true">→</span></span></span>
         </button>
-        <button class="ff-option full" type="button" data-open-playercard data-ff-group="playercard" aria-label="Free Fire Player Card Maker — UID দিয়ে প্লেয়ার কার্ড বানান">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🪪</span><span class="opt-count">Free Tool</span></span>
+        <button class="ff-option wide tool-option" type="button" data-open-playercard data-ff-group="playercard" aria-label="Free Fire Player Card Maker — UID দিয়ে প্লেয়ার কার্ড বানান">
+          <span class="opt-top">
+            <span class="opt-icon tool-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h4M15 13.5h4"/></svg></span>
+            <span class="tool-badges"><span class="opt-count tool-free">100% FREE</span><span class="tool-nopass">পাসওয়ার্ড লাগবে না</span></span>
+          </span>
           <h3>Free Fire Player Card Maker</h3>
-          <p class="opt-sub">UID দিয়ে সুন্দর প্লেয়ার কার্ড বানান — নাম, লেভেল, র‍্যাংক ও গিল্ডসহ, BD21 Hasan লোগো কার্ডের কোণায়। PNG ডাউনলোড ও শেয়ার করুন।</p>
-          <span class="opt-foot"><span class="opt-from"><strong>Free</strong></span><span class="opt-go">কার্ড বানান →</span></span>
+          <p class="opt-sub">UID দিয়ে সুন্দর প্লেয়ার কার্ড বানান — নাম, লেভেল, র‍্যাংক ও গিল্ডসহ, BD21 Hasan লোগো কার্ডের কোণায়।</p>
+          <span class="tool-chips" aria-hidden="true"><span>৬টি ব্যাকগ্রাউন্ড</span><span>৩টি স্টাইল</span><span>নিজের ছবি Upload</span><span>PNG ডাউনলোড</span></span>
+          <span class="opt-foot"><span class="opt-from"><strong>Free</strong> · PNG 1200×630</span><span class="opt-go">কার্ড বানান <span class="tool-arrow" aria-hidden="true">→</span></span></span>
         </button>
       </div>
     </section>
 
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
-      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
-      <div class="x-grid cols3" id="offersGrid">
-        <article class="x-card" id="couponCard" style="--accent:#ffb400">
-          <span class="x-ic" aria-hidden="true">🎟️</span>
+      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
+      <div class="ff-options">
+        <button class="ff-option full" type="button" data-open-offer="coupon" data-ff-group="offer-coupon" aria-expanded="false" aria-controls="couponPanel" aria-label="কুপন কোড — ৫% ছাড়, কুপন দেখুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎟️</span><span class="opt-count" data-bn="৫% ছাড়" data-en="5% Off">৫% ছাড়</span></span>
           <h3 data-bn="কুপন কোড — ৫% ছাড়" data-en="Coupon Code — 5% Off">কুপন কোড — ৫% ছাড়</h3>
-          <p data-bn="অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে। কুপন কপি করে রাখুন:" data-en="Select a package at checkout and apply the coupon to pay less. Copy the code:">অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে। কুপন কপি করে রাখুন:</p>
-          <div class="x-code"><code id="homeCouponCode">BD21OFF5</code><button type="button" id="copyCouponBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
-          <p class="x-msg" id="couponHomeMsg" role="status" aria-live="polite"></p>
-          <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
-        </article>
-        <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
-          <span class="x-ic" aria-hidden="true">🎡</span>
+          <p class="opt-sub" data-bn="অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।" data-en="Select a package at checkout and apply the coupon to pay less — tap the card to see the code.">অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="অর্ডারে Apply করুন" data-en="Apply at checkout">অর্ডারে Apply করুন</span><span class="opt-go">কুপন দেখুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="couponPanel" hidden>
+          <article class="x-card" id="couponCard" style="--accent:#ffb400">
+            <p data-bn="কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।" data-en="Copy the coupon — apply it in the coupon box at checkout and the discounted price will show.">কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।</p>
+            <div class="x-code"><code id="homeCouponCode">BD21OFF5</code><button type="button" id="copyCouponBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
+            <p class="x-msg" id="couponHomeMsg" role="status" aria-live="polite"></p>
+            <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
+          </article>
+        </div>
+        <button class="ff-option full" type="button" data-open-offer="spin" data-ff-group="offer-spin" aria-expanded="false" aria-controls="spinPanel" aria-label="Spin and Win — প্রতিদিন Spin করে ডিসকাউন্ট জিতুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎡</span><span class="opt-count" data-bn="প্রতিদিন ফ্রি" data-en="Free Daily">প্রতিদিন ফ্রি</span></span>
           <h3>Spin &amp; Win</h3>
-          <p id="spinDesc" data-bn="প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!" data-en="Spin once a day — win a discount coupon of 5% to 20%!">প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!</p>
-          <div class="spin-wrap">
-            <div class="spin-pointer" aria-hidden="true"></div>
-            <div class="spin-wheel" id="spinWheel" role="img" aria-label="Spin wheel — 5%, 10%, 15%, 20%, 10 taka off, try again">
-              <span style="transform:rotate(30deg) translate(62px,-8px)">৫%</span>
-              <span style="transform:rotate(90deg) translate(62px,-8px)">১০%</span>
-              <span style="transform:rotate(150deg) translate(62px,-8px)">৳১০</span>
-              <span style="transform:rotate(210deg) translate(62px,-8px)">১৫%</span>
-              <span style="transform:rotate(270deg) translate(62px,-8px)">আবার</span>
-              <span style="transform:rotate(330deg) translate(62px,-8px)">২০%</span>
-              <span class="spin-hub">BD21</span>
+          <p class="opt-sub" data-bn="প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।" data-en="Spin once a day — win a discount coupon! Tap the card to open the wheel.">প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="ডিসকাউন্ট কুপন জিতুন" data-en="Win a discount coupon">ডিসকাউন্ট কুপন জিতুন</span><span class="opt-go">Spin খুলুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="spinPanel" hidden>
+          <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
+            <p id="spinDesc" data-bn="প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!" data-en="Spin once a day — win a discount coupon of 5% to 20%!">প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!</p>
+            <div class="spin-wrap">
+              <div class="spin-pointer" aria-hidden="true"></div>
+              <div class="spin-wheel" id="spinWheel" role="img" aria-label="Spin wheel — 5%, 10%, 15%, 20%, 10 taka off, try again">
+                <span style="transform:rotate(30deg) translate(62px,-8px)">৫%</span>
+                <span style="transform:rotate(90deg) translate(62px,-8px)">১০%</span>
+                <span style="transform:rotate(150deg) translate(62px,-8px)">৳১০</span>
+                <span style="transform:rotate(210deg) translate(62px,-8px)">১৫%</span>
+                <span style="transform:rotate(270deg) translate(62px,-8px)">আবার</span>
+                <span style="transform:rotate(330deg) translate(62px,-8px)">২০%</span>
+                <span class="spin-hub">BD21</span>
+              </div>
             </div>
-          </div>
-          <div class="x-row"><button class="x-btn" type="button" id="spinBtn" data-bn="🎡 Spin করুন" data-en="🎡 Spin Now">🎡 Spin করুন</button></div>
-          <div class="x-code" id="spinCodeBox" hidden><code id="spinCode"></code><button type="button" id="copySpinBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
-          <p class="x-msg" id="spinMsg" role="status" aria-live="polite"></p>
-        </article>
-        <article class="x-card" id="referCard" style="--accent:#2ee6a8">
-          <span class="x-ic" aria-hidden="true">👥</span>
+            <div class="x-row"><button class="x-btn" type="button" id="spinBtn" data-bn="🎡 Spin করুন" data-en="🎡 Spin Now">🎡 Spin করুন</button></div>
+            <div class="x-code" id="spinCodeBox" hidden><code id="spinCode"></code><button type="button" id="copySpinBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
+            <p class="x-msg" id="spinMsg" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <button class="ff-option full" type="button" data-open-offer="refer" data-ff-group="offer-refer" aria-expanded="false" aria-controls="referPanel" aria-label="Refer and Earn — বন্ধুকে invite করে বোনাস পান">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👥</span><span class="opt-count" data-bn="বোনাস ডিসকাউন্ট" data-en="Bonus Discount">বোনাস ডিসকাউন্ট</span></span>
           <h3 data-bn="Refer &amp; Earn — বন্ধুকে invite করুন" data-en="Refer &amp; Earn — Invite Friends">Refer &amp; Earn — বন্ধুকে invite করুন</h3>
-          <p data-bn="আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন। লগইন করলে আপনার নিজের কোড তৈরি হবে।" data-en="When a friend places their first order with your referral link, you both get a bonus discount. Log in to get your own code.">আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন। লগইন করলে আপনার নিজের কোড তৈরি হবে।</p>
-          <div class="x-code"><code id="referCode">লগইন করুন</code><button type="button" id="copyReferBtn" data-bn="Link কপি" data-en="Copy Link">Link কপি</button></div>
-          <p class="x-msg" id="referMsg" role="status" aria-live="polite"></p>
-          <div class="x-row">
-            <a class="x-btn tg" id="referTg" href="https://t.me/share/url?url=https%3A%2F%2Fbd21hasan-shop.github.io%2F&amp;text=BD21%20Hasan%20Top%20Up" target="_blank" rel="noopener">Telegram-এ শেয়ার</a>
-            <a class="x-btn wa" id="referWa" href="https://wa.me/?text=BD21%20Hasan%20Top%20Up%20https%3A%2F%2Fbd21hasan-shop.github.io%2F" target="_blank" rel="noopener">WhatsApp-এ শেয়ার</a>
-          </div>
-        </article>
+          <p class="opt-sub" data-bn="আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।" data-en="When a friend places their first order with your referral link, you both get a bonus discount — tap the card to see your link.">আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="লগইন করলে নিজের কোড" data-en="Your code after login">লগইন করলে নিজের কোড</span><span class="opt-go">Link দেখুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="referPanel" hidden>
+          <article class="x-card" id="referCard" style="--accent:#2ee6a8">
+            <p data-bn="লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।" data-en="Log in to get your own referral code — copy the link or share it to friends on Telegram / WhatsApp.">লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।</p>
+            <div class="x-code"><code id="referCode">লগইন করুন</code><button type="button" id="copyReferBtn" data-bn="Link কপি" data-en="Copy Link">Link কপি</button></div>
+            <p class="x-msg" id="referMsg" role="status" aria-live="polite"></p>
+            <div class="x-row">
+              <a class="x-btn tg" id="referTg" href="https://t.me/share/url?url=https%3A%2F%2Fbd21hasan-shop.github.io%2F&amp;text=BD21%20Hasan%20Top%20Up" target="_blank" rel="noopener">Telegram-এ শেয়ার</a>
+              <a class="x-btn wa" id="referWa" href="https://wa.me/?text=BD21%20Hasan%20Top%20Up%20https%3A%2F%2Fbd21hasan-shop.github.io%2F" target="_blank" rel="noopener">WhatsApp-এ শেয়ার</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -2113,17 +2349,20 @@
 
 <div id="checkerView" class="checker-view" hidden>
   <div class="fft-inner checker" id="checker">
-    <nav class="fft-crumbs" aria-label="Breadcrumb">
-      <button type="button" data-nav="home">Home</button>
-      <span aria-hidden="true">/</span>
-      <span>Free Fire Tools</span>
-      <span aria-hidden="true">/</span>
-      <span class="fft-crumb-now" aria-current="page">Free Fire ID Checker</span>
-    </nav>
-    <span class="fft-pill">Free Tool • Free Fire</span>
-    <h1 id="checkerTitle">Free Fire ID Checker BD — Check Any Player UID</h1>
-    <p class="fft-lead">A Free Fire ID checker is a free tool that shows the in-game name, level, rank and guild linked to a Player ID (UID), so you can confirm the right account before a diamond top-up. The BD21 Hasan checker works for every server, needs no login or password, and tops up Bangladesh (BD) accounts.</p>
-    <p class="fft-byline">By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
+    <div class="tool-topbar">
+      <button class="tool-back" type="button" data-nav="home">← হোমে ফিরুন</button>
+      <nav class="fft-crumbs" aria-label="Breadcrumb">
+        <button type="button" data-nav="home">Home</button>
+        <span aria-hidden="true">/</span>
+        <span>Free Fire Tools</span>
+        <span aria-hidden="true">/</span>
+        <span class="fft-crumb-now" aria-current="page">Free Fire ID Checker</span>
+      </nav>
+    </div>
+    <span class="fft-pill">● Free Tool • Free Fire</span>
+    <h1 id="checkerTitle">Free Fire <span class="tool-grad">ID Checker</span> BD — Check Any Player UID</h1>
+    <p class="fft-lead">UID দিলেই প্লেয়ারের ইন-গেম নাম, লেভেল, BR/CS র‍্যাংক ও গিল্ড দেখতে পাবেন — ডায়মন্ড টপ-আপের আগে সঠিক অ্যাকাউন্ট মিলিয়ে নিন। সব সার্ভারে কাজ করে, লগইন বা পাসওয়ার্ড লাগবে না।</p>
+    <p class="fft-byline"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYAAAAAAIQAABtbnRyUkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAAHRyWFlaAAABZAAAABRnWFlaAAABeAAAABRiWFlaAAABjAAAABRyVFJDAAABoAAAAChnVFJDAAABoAAAAChiVFJDAAABoAAAACh3dHB0AAAByAAAABRjcHJ0AAAB3AAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAFgAAAAcAHMAUgBHAEIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhZWiAAAAAAAABvogAAOPUAAAOQWFlaIAAAAAAAAGKZAAC3hQAAGNpYWVogAAAAAAAAJKAAAA+EAAC2z3BhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABYWVogAAAAAAAA9tYAAQAAAADTLW1sdWMAAAAAAAAAAQAAAAxlblVTAAAAIAAAABwARwBvAG8AZwBsAGUAIABJAG4AYwAuACAAMgAwADEANv/bAEMABgQFBgUEBgYFBgcHBggKEAoKCQkKFA4PDBAXFBgYFxQWFhodJR8aGyMcFhYgLCAjJicpKikZHy0wLSgwJSgpKP/bAEMBBwcHCggKEwoKEygaFhooKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKP/AABEIAQABAAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAADAgQFBgcBAAj/xABNEAACAQMCAwMIBgUJBwIHAAABAgMABAUGEQcSITFBURMiYXGBkaHBFBUyQlKxCCMzYtEWJCVDU3KSouEmNIKDssLSZPAXJ1Rjc6Px/8QAGgEAAgMBAQAAAAAAAAAAAAAAAQMAAgQFBv/EADgRAAIBAgMFBQYFBQADAAAAAAECAAMRBBIhBRMxQWEiUXGBsRQykaHR8CMkM0LBFVJicuEGgsL/2gAMAwEAAhEDEQA/AB7UpRvXgKIBXiiZ7ieUUsCuqKWq70pmknAKIqUpUoqrSWeCJVaKq0tUoqpSGe0F4NUoypS1SiBaztUgiAtLC0sLSwtKLSQYWuhaJy0rlquaCC5a9y0blr3LQzQQXLXOWjcte5amaGAK0krTgrSStENJAFaQy04K0krVg0kaslCZKelaGy01akMZMtCZaeMlCdKeryRmy0MinTLQmWtCvLRuwpBFGYUginBoYFhSdqKRQ2Gxpl4YoCiKK4BRUWls0E6q0ZFrirRkWs7NBPKtGRK6iUdVrM9SVvEqlFVaUq0RVrOzSRIWlhaWq0sLSi8EQFpQWiAV0LVM0kRy10LRAte2quaSI5a9yiibV7lqZpIPlr3LReWvbVM0kDtXCtG5a4VqAyQBWklaOVpJWrBpI3K0hlpyVpDLVw0kastCdadstCZaarSRk6UFlp+yUB0rQlSGMmWhMu1O3WgstaVeWjYikMKOy0MitCtDOoN6cItIjWjotJdpWKRaPGlcjWnCLWR3gnkWjKteVaIorKzSTyrRFWvKKIopJaSeUUsCvAUsCqEyTgWunYDqaV2VF5a48lEzcwVR2knYCiilzYSpNo/8tGD9oVVtY6slwpC2FtHdPHs0/OSOVT3Dbvpochz87LcIygcxIcHYeNVK4vob29nmguI7iGRtxIjBlb216LY+ykq1jvhcAcOswY7ENTpgodTNNwGft8tbQypsolG6kHofR6DU1tWJadv/AKhzf0KZtsfeNzRseyN//fyrY8bdCa3/AFjAOnQknbf01Nt7HXDLv6A7PMd0pgcYapyVOMd7Vzam1xlMdbf7xkLKLbt57hF/M1E3Ot9L22/ls/jQR3LMHPw3rzyUKr+6pPkZ0S6rxMn9q4RVLueKej4N9so0xH9jbyN8hUXccY9OqSLe2ylwf3YVX82rSuzcW3Cmfhb1iziaQ/cJo5FJK1mcHF+zllA+ocoIz94MhPu/1q1YrWuFySjaeW2c/cuozH8eo+NGps7FUhdqZ9fSBcTSbg0sBFIZaKpV0VkYMrDcEHcEeg0kisl7R8Ay0NlpwVobLVw0kbstCdadMtCZaarSRlIlAdafutNpF61ppvCDGbrQWHWnbrQJFrWjS0Ii04jWkIKcRrSHaVi0WjotJQUdRWR2gnlFFUVxRS9wo3NZybyRQFLApnJfQxA8zDp6aybWPF2ZLiS00xFEVU8pvJV5gx/cXs29J91acLgK+LbLTHnyiqtdKQuxm0KKj8jmLGxQma8tYyO55lHzrDMRf621e8ljDf3t0ZV2eKEJGAp8WAGw9tWHH8Cs/NsZ7axh/wDyXPMf8oNdRdhpTP5iqB4f9tMbY+/uLJfUfEfG4+2nlivbed41JWKKUMznuA2qh4uS71Os2odY3UoxUL8sVtGejOeojjU9ObbqWO+w9NSOteDGRwltBcLPYyEvsYog+5HrYAVG6sZrSe0wqdIcbCsZA7GmYBpG9e529ldvCYPD0wFw5uTxPcBxtMlXEO92fgOXWXXGZGxvsTKcTjMfCUQg2zQh2bp2M5847+IIqj4b6LZbWloJo9t3aKROXyZJ6qDudwOnX00wx17PYXCzWrlXHb4H11YJssuW8mxgKTp9ph2H212Eo06PaXT+fGY71KxygXMPkrZchj2j/rF85D4GpXDPDrLSdzh8m213EApb7wI+w/yPt8aBjrOWbbbYDxY7CrPh8JZWztK1zHFI/wBswp1PrNKrYymug1nWw+wcQ4zVDlHxPwEqON4B526ijld8VEjjmDG4Z9x/wrU3DwFNuoOQ1DiLcDt8xjt/iIq03KWcEf6m8unb+/0qJkuiJFaSKC4C9gniDH39tc1sTVY2uAPD/s3D/wAdZluj38RaNouFekLU7Xms7ZmHasCRb/8AUxqUtdC6ChA/n+avj4QxPsf8Mfzqf0pnMQ9wIbyOS2lYgKqFVU+ogdfgfXWjwWtlJGrJEZEI6FpWINZq+I3f6lRvID6GcnEYSrhmyVFtMensNA4obnTWcuSO+VJAD/idai5dZ6Jil+i/yGlSA9HceTDgeI87cn21t19gcZfRlJrULv8AeR2BHxrHuIHD2XG3kd5a7z2Ltyl9tmjJ7A38arRr0qrZc7eZt6StMIRZuMQ01vpe4xmSxF493o/LSCNS5JNrIezffs67g7+BB6jc3hh49tZnJj2j4ea5xj7mOCODIQg/cc/aI9ZT4mtAwVybzB465Y7tNbRyE+kqN64u16WU5+YNj10BB8bHXwm/BtxTlHJFIYUYikGuQDN0AwobCjkUhhVwYI2cUB1p2woLinqYYxkWgOtPpFpsy1rRrw3i41pygocQpwgpNRpWLQUVRSVFGUVmYyTo7KisvdmJSFO1TG3Sq3nFJc1fDKGfWAyqaqlnnxFxFGzBptoyR+E9vw6e2sry2MXGrAeXd5G2Uer/APorXcnFtZbnuYVnuutkfFSdyzEH/KflXtdm2FE5e+cbG61NZsmNsW0hpOwxuNc2+RvIhNcXKAc437gT2f6U/wATg/pYjOUyGWvHlOyRNeysXPoAYUvWTKuVxrsQI2tFcn0AmrDoHnmtZMlINpJvNj/cj7gPX2muOmISjS39QXJ+ZjKqXUBZUdWcP8VZzwz3AYO7dIFkL8u34mO9YtrN+fUd/Ie1p3399bjxo1VjdPwWENzPvduWdYEHM/J+IjuG429NYNqN/puqLjyJ3gm2uUbxRwGB+O1drZ1c1lWqwtcH1mM0Sfw11JIjWziaZtgOg7TVhslWIAKOymcCLGgVBsBTuDtFaarl56/ZuCp4VdNW5mTdq8jkAEmrHZ2qqge8uYrZPGRtvhVDvNRQ42IiFlMne57vV41CwSai1LMTi7O6nUnbynL0956Vn3BfU6CbcRtGnS7IOvSaxc5PBW45RfPKw71Tp8aj3zGMk6R3G394VUrXhRrK+AaRrW337pJiT8BTibg3rO3jMkNxYTkfdWYg/Fans9P+6YBtll/aTJyeSGZT5ORG38DVo09rPKWeLkt7eSF7iNlG9wCwKnoG6EHcHYHx3FYxe2eoNOThMzYywrvsGYeafUw6VM2OTZ4GmiY7qpDA9o6d9VqYUMuU6iCtjqWNTduLGXWTjTqTEZw2+asbB4EI51hVlJU/eUknet5xd7a6gwcNzEA9rdx77HwNfL/F7HhlwGQjXb6VbEkjv+y3/ca3PgZz/wDw3xflNz5p238AdvlXLxFJFRKiCxOn38J5qouUkd0hNQ45YP5XWqj9tgt/WVaUfMUPQEnltEYN/wD0qD3bj5VYtRQh9RX8e37fDXKevZx/5VU+Frc+gsSPwo6e52rHtnVGb/JT8V/5H4E9ry/mWc0lhRCKSRXnQZ1IIihsKMRSGFXBhgGFCYU4YUJhTVMkauKbyLTxhQJBWhGtJOxinCChIKOgqjGCEUUVRSFFFUUhjJFAdKgsynnb1PConMJ03q+GazwGVbLD+j5fRsfjWacQQTi7Z/wzfmp/hWnZUf0bcnwQn3VmOs3E2EYD7sin8x869pslr0yOs5GOHbB6TSeL+ZNjgtL3KnY3diU39iH51rukY1j09jlXsMSn318+8amM/Crh/djtERQn/lr/AONb3oSby+lMRJvvzQIfhXCxtPLhqZ6t6y6vckeE+S+J2Rny+tcpf3DEmSZlQH7qKeVVHoAAomnWlmxkbTqCYy0Ubd/kwdwD6iTQOIURh1HkIyNuS5lX/OafaVIlwvL3ozfn/rXrKYG5W3SDBgDEmPk7KYSXNzkL6PG4eJri6lOwVO/xJPcB3mmmevnidbK1Be4lIQKvaSegUek1sOgNLjTGFd1EUmZnTeWV/shu5B+6PjUNlGYzr1sUx/Cp+ZkThdCYDTcMWR1tfQ3F23VIGO8YPgq9r/l6Ksx4kYPHoFtcdftCg2DLByLt6OlQ99n8NgMo8EVvd53UTDeUwxeVlHrPZGP3R2UmTiLd2REmZ0vl7Kz+9P8AtAg8SB3UMhbtFSflOY1RVOXOB8/iZdtGcR8NqjL/AFdYxzJceTaTziCNl7fzqf1tf3OM0rkb7HOq3NtGJRzLzAgEcw29W9VvC/VV3cQZvHQ2zzSxFUuolAZkbbcbjt7O+pTI3UjW0qSbFCpBDdhHprOzKGuBGCgxGpmZwcQMnl7d0yOHgvbRxs+0DAEevqKqWQtLWzyCz43nFjN08lJ9qPxQ+PiD/CruuX1Nlo2OmLa2hxsZ5Fu7joJe7zR4eB76hsu2Tuy2Lz2LigzJHlLWaBdhc7HqngTsSR6q1AHjltM+8Cm2a8m+Jlqr6C0fORvsnJv/AMsf+NabwTYHh9YoP6t5F/zn+NVLiljTZcPcJaueZrSaKNj6fJsD8asnA+UNpFox/V3Dj37H51wsSbKtu/6xLm95L5hP9sbEf2trcxfCM/KqBwq6aPjj/srmaP3N/rWjZscuqsG/jJKnviP/AI1nnDhPI2OXtz/U5OddvaKxbU1pN4IfUR2C98ectZpJpZpJ615qdaINDaiGkNVxDBsKEwozUNhTBJAOKA4py4oLCnqYJ5O2joKCgo6UGkhFFFUUNaKtIaSLFR+VXeMmpAU1yK7wmpSNnEBlQyi7468A7fIv/wBJrEchkRdWDRb782x+Nbxcx88cyfiRl94r5kRyHVTv0O1e12N2lfynJ2hoVmxcRR9J/R60fP2mG5EZ9qSD5Vs/CSfy/D7CPv2QKPgKxrNfzr9GW0PabbIL7PPYf91ahwIn8tw1xfXqqlfdXO2iPyvg7D+YKXveQmDcXoxHrLMRKu7C7k2A7923+dNJtM6mwuEaUWpAlIb9U4Z06ddx/Cpbi7ILLi3fySj9Ul3FMfVsjGrtdTXdm5dT5a1lHMEc7q49B7jXeoOVoU+oEdh6QqVGYGxExzScUh1hhnuXd5WuFJDDqD1rfNSZWTGaenuLYBrt+WG3U98rkKvxO/srLr3DyWmv8VfRREWVzch0P4CVJKn0/nWoXOK+tZsPK8xWGxuVuXj5d+cgbDf1b71orMrMp5Q0FdEqDneXPQGkbDTeCUGMT3TgzXE7Dd5X7WY+JPdWHXnFe5vbpMhNnrW1gmhuHXExYsSiF0O0UUrnYkOO11Pm+FfSVpc8sSBdugrLM/wP0rlM7Jklnv7OOVzJLawMvkySdzykjdQfDr6Nq3Ai2s4rhr6RPDn6P9HFxYRG3xmSjTIQW++4gZt1lQejnXcf3quGrMbJcaeu47ckPNHybg9QGIBPuJpC2NtYR2ttYwrDbW0QiiRexUG2w+FWGCJprJQw80jauVWtvSZ26OYUFvPnrjZdRYLUNtZXmJN3j0tbZ8WrTMluhR95gyL9vm2CnqCBtT/Q0+U1doLLXNtbctziMmlzikjYnyX3zAjMdyqjoNz2ECtkvsfjcvZ/QM/j4LyFG3EdxGG5T4jw9YpxZWtjjbGOxxVpBaWaA8kMKBF3PadviTXRZ1yXnHFNg9pB8WyLjQrS7dk8Mnq3P+tJ4DSg4a/iB+zPv71FI4iAjh9kU5uZY2RkPiokXb4GorgBdbyZSEn8LfA/wryuL0ok9xm0jUiaRqLZcvhZPC6A96OKoul0WHM6phU/ZyTMR4bg1ddWNySY2T8N5Afe+3zqk4U+T13rKD/1EUm3rU1hxpz4e/8AiPk1ozC6VB4n0liNJNKNJNedE65iDSCKI1IarCSDahmitQzTBJBNQmFGahNTlMkQndR1oK91GWo0kKtFWhLRVpBkixQr0bwmirSLnrEaC6MJJW2H64D018v3qeRyNxH2ckzr7mIr6hm6Tb+mvmrVUPkNT5aP8N3L/wBRNez2E2rjoJytojRTNTsP5z+jbno+0294H/8A2IfnV9/Ryn8pw+jQn9nM6/E1QdDn6TwO1zb9vJ+s/wAqn/tq0/o0T76TvYt/sXJ+NZ9or+Wqjue/xAlKXFfCU/8ASAxxbW13Oo+3FE3+QD5U54X6otchjEwWYZRcRDlhZ/6xe4D0j8qsvGW1WbUSFh9u1T4FhWHZa0azuuZN12O4I6EHxrpbOcVMMiHul2LUG3q+c3G8ijiuGSNvKRow5SfR2VMYiblIXurJ9Lapuru4ghv5g67eTYkDffubetFsZuUjrsRT3QjQzo03DjMOBl7x1ywTkVj07N+ypAvI6+c6geCruf4VVrK4ZlIjIEhHm79m9Z1lMxruG4YLdWcsDEmN4XKBl9HSpTZ20zWiKtJAb5b+Ev8ArvMtgxbnyf7UHkZ2AG4PefjUbieJxitjHdqPQ68rAe3f86orYfV2o1InSy2PVmmlL/KmR4Y3STb3uVsoAep5eg9xNM3dMDVtYd4/u7vTrpNQx3ETH3KH6wldmDERske+691Ttvm7TIWbS42UOhPKx2IYHwO9ZHb6SK3KxW+SN54mNSAPb2VdMTDFicOYYXBkeVuYjubs29O21UrbsL2SYtUqBruAJKatn8toDKR77lYG29jA1Xf0f7jbUF/GT9qIH86e5+6V9N5GFT5v0ZwB/wANVvgJc7awlTf7UHz/ANa4+JGbCVDMziz+M2zXL8lhDJ+CaJvdKlU62/VcWtVR/wBpb28m3sAq0cQ2207M4+6pb3EH5VVJm5eNGTHdPion9zAVzvewQ/1b5MJaiLVB4/xLSaQaXSDXnp1pw0hqWaQauIINqG1ENDariSDahNRWoTU5ZIhe6jrQUoyUWkhVoq0JaKtIMkWKTP8AsjShXJusZqo4ySt3X7Q187cQ4/Ja1zC+M/P71B+dfRV3+1NYBxWj5NcXp/GkT+9APlXrthH8Ujp/InN2iPwwesvHCD+c6B13Z9vPZltv+U/8Klv0Zp/6Py0W/ZIrfAVDcAG8quprT+2sOz2MPnRf0a5+S+y0JP3FNM2gt6eJHVTEUP2ecuXF7pmMe5+9bEe5z/Gsty1klyp6da1HjH0kxMvisqfFTWcGUEbHajs0kYdSPvWbWAIsZSrm1a0mHKxU9xB2IrT9KZpchYRszg3MYCyr37/i9tUXPRebzjrUPb37WMgnimMMi9QwPy767ABqLMiv7O/SfQmPutiCD/pVBmz76Y1bkMdeR/ScVNJ5dYj2qH67r4dd+lSWKvrxLC1nuY92kjV3Cj7O437KrHFHluY7DLW+zcn6iUjwPVd/iKrRAz5W4Ga8SSKe8TiNZreCxuKzNutzintp4m7VePcqfAjuNS50/b267ztZQL+7EqfE18zYvMXNpu9nczQMehMblT7dqJPkbi5PNcTyzN4yOW/OmnB6+9pM39RNuGs3/UOZxWnsXPNb3EEtyRyxqrhmLd3Z3VR8VknOJtAzEsQzsfEsxNZrEWlkCr2n3CrAt80UUcFtE0hUBQW6A/OkV6QVMi84FxJdszSzZ3MC3w12Wbq8ZjUeJYbUDgP5VtbKyKSixEMfDrv8qTiuG+rNVNHNLCLOy7RNdfq0A8Qv2m/99a2rRWjsfpGxEFmzXFy37a5Zdi59A7h6K4uPxNKhh2pA3ZoM29cEcBHWvm59NXY/+1If8pqoXb//ADgsW75sHufY1WfUbrlBBjIG5jcPyuR92MdXPy9ZrL83rjDY3izlL6/kmMNlaCwgWCPn5nB3fv2AB3FZ6eGc4YUlF2ysbf7HT6yK6q4JOl5rJpJ76o2L4raWv5PJtc3NoxOwNzAQp9q7ge2rnaXdve26z2c8U8LdjxOGU+0V56tha1D9VCPETqrVR/dN4Q9lINLNJNKEvBtQ2ojUNquIINqE1EahtTlkiUoqUFTRUqzSQ60VaCpoq0hpIQV6T7Brwrz/AGDVJJXL3pKawzjHbMurI5diFltYyD47Fga3LLSR25LzyJEm/wBp2Cj3msn4w5LF3eFtTZ3tpPfQ3A2WNw7chB5uzu3C16nYxYVlIHHSYMcAaRueEV+jxKE1dd25P7azZdvHZh/Gk8E7tMXr28sZzyGdXjUHp5yselULRGpnwOo7PJQqS0LbOgP20PRhV41/j7f60h1XpW+geG6cT+TRwJYZT27p27E7+o7118VQvVem2gqAC/UXmKg4KArxUzZeIeElzmBAs157y2bysafjG2zKPSR2ekVgFzkTG0iRwySSoSGUgrykdx3/AIVsej+Itve4xPryGayvEGzHkLLJ6V2p3cZ7S13kVvXwjZG6XpztajzvXuevtBrk4OpWwl6NSmSB9/Cb3Dut6cwzG4fU+rHMGIx9xKN9j5CM8o9bnoPeKueB/R+yvlUuNQZW2tNiGMEB8tL7T9kfGtdTV+XuIRFjNMXohHRUA8mg9gWlRya1u/2OIsLRT3zSbn3b/Km1tp4q1qYCDqRMvseY3qn5zJNQ2OrdJXZjvLIZnHnrHeWy8rkfvL3N6Krt1qLCXyPFfwXkHlByyxPCfO93f6a3y5xOp2jJyWoMZYR9/KgG3tI+dVzJ43SquH1Bri0mkXuR42I9xJ+FNw+0bgCoAT3rf0tH6qLZ9OovMR+qMLdP/RH13O57ES2BH+I7VNYbQVxdTBshe2eJte9ru4WSXb0Rpv19ZFaM+T4a2Y2F1lsiR3RROQfeFFAfX2jrM7Y3SN3OR2G4kRN/ezflWh8bXcWpo3mPrb0ihh0Y318hHFpgOH9hjUtRPdXFwNi9zGH8o59W3KB6NqsuEyOnsQB/J/TN9PcDsneDmf2Ft9vZVWtOJmWu9xp3R9gNjtuoeYj/AAKPzqN1FxM1xjZBFkXtcQ5UOI/oOzcp7D55Pge6sHs2IqHK19e9voDG7leS/OajJndR3p3t9NXO/c1zMF+GwoN1Z60yEDR+Qx9hG32iJSW28N+u1UnF4ziRqTHx3jahuLe2mXmQtOsHMPQqLvWe6rtMti9U2mF1Fc38txdOoV5Lp5VZWO3Mu52I7aVRwKF7KVzDXm3qRD7o5CbJJiclj/KNeaxw+L5lCMV5AwUdgHNtsPV31RJdL8NrSQtf6zW4ffdltIgxJ9YDVI6m4T4/CaSymUtrqW4vLS3adUMCKrcvUg9p7N++nXCHS2n9RaNs8pkrN5bl2ZZB5dlXoe5Rt3U/2hVpmtvSRexsANfO8U1NC1iflIXyvCqxG8VrqDJMO/ldAffyUiO9xOPtH1VoY3traWc6Q5bFXR3IjY7Bx1Pv3Ps6irVoHTdnDiNR2WUsLW4v7G6uLdJ5YgzlOUlCN/QQazvSyCXSfECLvbGxSe4k/KmK1OpnW5IBANzcEE2kKKEzpN2VldFdDurAEHxB7K4aj9Ny+W07ipSd+e0iP+QU/avHMuVivdOmpuLxDUNqWxobGiIYNqGaWxoTU5YYhDRkNN0NHQ1dhBDqaKtAU0UHpWdhJEz3Kwjdqq2s9axaewc94IxLN9iGMno7ns39A6k+qnedlIYjesm4uFjj8b+Hyz7+vlG3zrr7NwFOtUXecDM2JqFKZYTPsvlshqDINc5W4e4lY7+efNQeCr2AegVouk+Fn0zEJk9QZS0wePk2KNc7czD1EgD86pmh7SK/1biLWcAxS3SKw8Rvvt8Ku3FPJm54q2+Mvl57GGSK3SPfYIjBSSvgST2+gV6vEO4cUKPZFieHIdwnIpIGBqOZMx6Z4WY4/wA81bcXzjtW0j33/wACt+dOo8pwqxx3tMDmci47GkUgH/Ey/lV2l0ZoXBwQyZGFI0lkEMb3l22zuexRsQN6rOotK2OmuJOlLzHxqcXkJnt5rSXaRFcLuCObfoR3HsI9NcdMVTrEgu50J5AGwvyE2btEgY+JOItwRhNBWw27GnlU7exVb86a3PGTPpslnj8HY79AFjeQ/mB8K1DUetMRpG7xVnkBJB9YuY4TBCAikbDztttvtCqbxS01iF1ZpjPz+QtYGvRBekkJG/mlkZu7fdSN+/p4UqjVoOwz0jYgkEkm9vGXLKL6Xt1go5uLGZs1uYrpreFxuvk44ISw9HNuazjU+b1DZ3E1tn8xmhPGeV4Zbl02PqUgVrc3ElZOJmM05ihZ3WOmg5pbiJ+Yq/XZQQdgAAPfRtV5HAYzX+OvM+uPj58dIyz3SBuVo5BttuO3Zj6elWo4hqTgPRGouABrCKiAGwHdKHprhjcZ3Crlb6YWodDIkdxC0kjAAnvPQVmmZu2x6Wz26ooLjmAGw2r6l0vqvHassbi7xMkktssjQeUkTl5zt2gHrt176+VNaJyWijvSQit2zMRVr1XSsLW5d3GMaodwzL3cpu/EHTmFsuE99k8VjYYL5beKZZgzMw3Zd9iSe4mpHHQW1xwRuLiO1tkuZcRIzSJCoZmCHqSBvv0qXxCWWX0BZ22WVZLCeyjEyu/ICuwPVtxt2UeeLHLo2+ssOIRYizmijWF+dQPJt0B3O/vrie0tlFNibh736d0p2ibk8pRP0ZpWj0nl7mV25Wutydz2BajP0lrZRkNL5MgG3kY28p7jsyuN/YzU84HwTDhPkFtUL3NwLgRKDsWcoQo9+1PeK+JucxwltI7yEpkbP6PI6Mw3VtvJsN99vvVtDhNplydMxHytM4BajpxtLTrltQvo7GPowubmOaCSVIWUPJABuyrv0O526d9ZVrPVX8ruIOkrWbET4+7srhhIs7AvsSp5SAOmxXf20+0nrDWGi8fjbPV+Fkkxcky2kFxzr5ZSRuBsCeYbA+FXHXWKtL3V2k8uqKLyO4eF3A2Lx8hYb+oj41Skowj5KgB0bKwPTn96Q/qC46aecut3dQ3t7c4aXYiazLMD+FyyGs+4ByNY6GurW46PZXc0bjw5T1/KrVJc4pdRI7zwrmZLfySIZfPaIMW6Jv2b79dqg9L2n0HJavs16Rz3jzoPRLHzfmTWFP0Gp9+U+oPrGle2G8Zcoooxd3VxFt/O0Tn27yFIB923urCdDpzDWVqf6zDuNv7pNaJwr1B9daNx08rbzwKIJt/xL061QtFLyaz1Bbnblewuo/c1bMJTakK1NuIt8jL3DU7jnNJ0DL5bRGCfxs4/gNvlU4xqrcLnLcPcET/9Pt7AzVZ2NcLFLavUHU+s1Ujemp6CJY0NqUTQ2NLURkQ1CalsaExpyiSBjNOENM42pyhprrDHKmiA9KbqaKp6VnYQSCz4671l3FZd8BayfguQPerVqueHm71mPE1ObScp/BNG3x2+deg2Se2njMmKF6TSg6Jn8jq3DS9nLeRf9QFWfjWPo/FlZR3tbSfBR8qo2Cm8llrOTs5J429zCr3+kF5mu7SYfftoW39TMPlXoHH5xeqkek5NM/gtN51Lp6y1birG2yMk6RQXEd2vkdt2ZQdgd+7zqpXFa4ykWr9GH6IVw8N6D9KDhg0zDYKQOq7KDtv27nwqX1Vi7zU2h4rHG3SWt1IYJBK7lAFGxPUdezuplxJvY8do7G211MJLhr60jjY9rujglvcD768tgyQ6C9/eFu644/fdN9VdCeHA375CfpGIZYdKypvzrfOg9oQ/Kp/jNNEeHw+kKH2uYOVSN926/wCtTmdxGOzy2LZNJJBZTfSYQrcq8+23ndOo9FUXWetMf/LXA4kXMBtLeZp7yViPJq3KQqk9nTck+sU/Cs1UUlQXNPMT6wkbpmc87Rlwf0tLj559TZpBbEofIiXzeVPxHwFQnFLLfX+RmuhE620UJitmkQqWUbksN/En8q0i54laYttwMrHM3hBG0n5DaqJxH1FaapS0ew+kHyUboTMnLvuQRsN/XWzCtWqYrfVUIvpfkBHUgtiBrJr9G24/2WvY9/sXm/vUVl+v4+QXqfguXH+Y1N8M9Q3mj7O8tzjxcGeUSBjNyBdht2bEmmGok+uJLp3Ai8vK0pA6hdzvt8a30aTU8ZUqn3WtF0abnDlCNbWmt20n0zgfMnaWxEg9yE/KhcFJvLcNbeI9g8rH79/41mtlmMtbYUYoZR/oIiMIjRFHmkbEE7bnpUKPo2PtxC91ciHrtEJH5ev7o6Vl/pxam9MtxbMOf0g3TAhmsNLcZrPD/MQaa4UJPJLb/SYoJZ1hklCl2G5C7dvXbakY7iNiNS6Nu4M7PBZXd1FLC0Eau5UbbKwGxPgfZWdaewz5UsmIxksiH7TmPZfeatcGgcrHC0s/0WzhUczu7bBR4mq1sNhVdmqN2ib9R05wpT0AzaWtwkzpfirbviraHK4++S+iQKzJEGRiBtzAkjbeoDPa3y17qa1v7OzgW0s0dYIZnPVm23dtu/YAADsFRKWEk+QNvYs10D5qcibFz+L0L66ssmGxOlbeK51Q73l/P/u+Mt+rv7PD94+yr7jC0XzKtyeXj6QnIFsSTKplcxlr7VMGeW6t7W+hhECeTj3AXr3MTv2mn8eR1Nf3DSrksnM7qFYW6cgbbs+wvpqwRajyydMRorD2I7nuX52Hu2o65jXV35v1rjceh+7a2gJHtINFqmg7Ci2mpB08gYAyg3VD9+MrOH0JmydrTGXqKx3POxVdz37E/KrZdY+HSmHbGWpS61jl1NtFGh3MKMNix/Cqjc7ntPoFO7TS2Xyw3zGr85Mp7UhcRL8Ksum9J4nTrSS4+B2upRtJczuZJWHhzHsHqrn4raaj3mzHuANj4k8vKXyO4y2yiSWFx8WIw9ljoDvFawrCp8dh2+07mnRNeJpDGvNklyWPEzWBYWE4xobGvMaGxq6iGJY0F2pTmgO1PRbyQKNTmNqYoacRtWh1lo9U0VTTVGoymsrLKyPzQ3jrOteQtcaUyKIN2VQ+391gT8Aa0vJoXhO1VG6j2LK67qehBHQiups+pkse4xNVcyle+fPtsTFKH/CQfcd61LjdYSZW9wV7bkGOWyGzdxIbf8mqJzuhpfKPLh3Roz1EEh2K+gHsI9dSGA1bHjcYuA1xiriezi/YyBfPj9XUb+gg16SrV3jJXo6lb6c7GcinT3V0qjQw8GutSx2sMEf1fbxxoEDCJpG2A27ztVez9xdagvoLnJZCaaeH9kAQAnXfzVHQVbYdRaNhP9FaRyWRfuaZenxJ/KpCLWGcUbYbRVhYr3NO3UewBayqd0c1OkFPeSB9TNm8pkZbX+JlPhxuYyLhiuYvz++ZGX3HpUva8P8AP3rBhhuT0zMq/CpebP8AEC7GzZLG45D3QQBiPaQajriwz99v9Z6tycoPasTlB7gRU39T+5R8T9BLCo3BU9I+PDHPRx9Pq9X23EYkO/5VV85hMtiAVvbaW2PdIU50P/EOlMMjpLNWtz9Jxt79JdTuD5Vo5h6iT86kcZxK1PgWFrnIvpsHYY79OViPRIO32701RXIzU2D9OB/n5xZxTKbVARGWEntEkCZ5Lp4v7e0IPvTp8D7K0zTeE0Xk+U2F7HdS98TvyuPWjdarsOa0FqP/AHuGfA3r9rj9mT6xuvvApV9w3uLiEXOGvbLKW/arBgrexhuPiKzYhg+js1M/L6fMSyvm903miXOiNPTqVbGrCx7WhYxn4dPhTSz4c6at7kTy2c12wO6rczFkHsAG/trNVOr9O+as+YtY17Fb9fF8eYVI2Ob1jnD9Hgu7h1PRmhgWED1uB09hrJ7LiFF1rdnxP385YlToRNLzWfxOnIBEwjEqjzLS3UBtvUOij0n41SmOd1zOOYfRcYrbhRvyDbv/AHz6T0FJkxGE0pAt5q28WW5fzktE3ZpG9C9rH0npUhDjdQa0jC36yaf02eyzjO1zcr++fuj0fA9tLVKWHXeA/wDsf/kcz93kLEnKOPdGK5W3xssmI0LbR5HKDpcZB/OhgPiW+83oHT104w+kpIJ5L29mkvcpN1mu5urN6B4D0VfcRhMfiLKO0x9tHBAnYqD4k959Jp+EUdgFc+rtS11pDQ8zxPj9I5KHNuMqMOBbvFSNthVj2JFTvSkk1ibGVG5x4UQMEIhXYUQmvE0NjWcknUy08TQ2NdJobGmKJJxjQmausaC7U5RJEyNQGalO1AY1qRZa0DG1OEamSmjo1PZYY9jenCNTBWpxG1ZXSVIjpgGXY1E32M5ySoqUVqIp8aWjtTNxKkXlVbEy79Aa6MRI4AZQR6RvVsAHgKIoXwFN9tcQZBKvHhpNgOoHhR0wRPbVlXalAilNjakGQStnT4IpvNp5h9kVbga70qoxtUQ5BM9ucTLFv0qMurUOjRTxrJGe1XUEH2GtQmto5RsRUXdYSOTcitdHaI/dKmneY7kNG4q53aBJLKQ98Deb/hPT3bVBjTWews5nwd8Sw67wSmBz6xvsffW2yacBPSkrpvY9RXUTbGUWLXHWZXwaMbgW8Jm+E1fxAgQiS2F2qHYi7iVWPqIIJ9fWppdQ68y6+QhtrDDo3Rp1Xmcf3dyevsq8QafRdtwKk7bGRQ7eaKy1dpUL3Wmt/D7EsuGI0LGVjR2jLLHXP1hdmTIZVjzNd3R533/d37Pzq9d1DVVQbAbV0muLiMQ+IfO5vNKU1QWWKJrhakk0kmkWjJ0mkk1wtSCaIEk6TSC1cLUNjVwsk6xobNXGahu1NVZJ52pvI1dd6A7VqppCBOO1Cdq87UImtKLDBA0RG2oANEU09lhjpWoyNTNG2oyNSGWCPUejK1Mlaio9Znpyto9VqIGpor0RWpBWCOg1LDU2VqWrUsrJHAalBqAGroal5ZIcGu70ANSg1DLDC717eh81e5qloIXevb9KFzV7moWki968TQ+aklqIWGELUktSC1JLUcskWWpDNSS1IZquFknS1IZqSzUJnpgWSKZqC71x3oLtWhKcNp52oTNXmags29aVWGeZqQTXCaQxp6rDBg0tTQgaUpppEkOppatQAaWppbLJHStRFamgNEV6SyQR4r0VX3pkGoitSGSCPQ9LD0zV/TRVeklII7D0oNTZWpQalFYI4DUoNTcNSg1VyyQ/NXuahBq9zUMskLzV7moXNXOaplkhS1c5qEWrnNUyyQhaklqGWpDNVgskKXobPQ2ehM5popwwjPQmekM1DZqcqWhnWahs9JZqGxp6pDOs29IJrhNIJp6rDOk0NjXiaTvTAJJ//9k=" alt="" width="24" height="24"> By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
 
     <div class="fft-card">
       <form class="fft-form" id="checkerForm" novalidate>
@@ -2175,8 +2414,19 @@
       <button type="button" class="fft-need-btn" data-open-product="75" data-ff-group="diamond">◆ Diamond Top Up →</button>
     </div>
 
+    <div class="fft-need tool-cross-card">
+      <span class="fft-need-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h4M15 13.5h4"/></svg></span>
+      <div class="fft-need-text">
+        <p class="fft-need-kicker">FREE TOOL</p>
+        <h2>Player Card Maker</h2>
+        <p>একই UID দিয়ে আপনার নাম, লেভেল ও র‍্যাংকসহ সুন্দর প্লেয়ার কার্ড বানান — PNG ডাউনলোড করে বন্ধুদের শেয়ার করুন।</p>
+      </div>
+      <button type="button" class="fft-need-btn" data-open-playercard>কার্ড বানান →</button>
+    </div>
+
     <section class="fft-how" aria-labelledby="fftHowTitle">
       <h2 id="fftHowTitle">How to use the Free Fire ID checker</h2>
+      <p class="fft-how-sub">মাত্র ৪ ধাপে যেকোনো প্লেয়ারের UID চেক করে সঠিক অ্যাকাউন্টে টপ-আপ করুন।</p>
       <div class="fft-how-grid">
         <div class="fft-how-card">
           <span class="fft-how-num" aria-hidden="true">1</span>
@@ -2218,17 +2468,20 @@
 
 <div id="playerCardView" class="pc-view" hidden>
   <div class="pc-inner">
-    <nav class="fft-crumbs" aria-label="Breadcrumb">
-      <button type="button" data-nav="home">Home</button>
-      <span aria-hidden="true">/</span>
-      <span>Free Fire Tools</span>
-      <span aria-hidden="true">/</span>
-      <span class="fft-crumb-now" aria-current="page">Player Card Maker</span>
-    </nav>
-    <span class="fft-pill">Free Tool • Free Fire</span>
-    <h1>Free Fire Player Card Maker</h1>
+    <div class="tool-topbar">
+      <button class="tool-back" type="button" data-nav="home">← হোমে ফিরুন</button>
+      <nav class="fft-crumbs" aria-label="Breadcrumb">
+        <button type="button" data-nav="home">Home</button>
+        <span aria-hidden="true">/</span>
+        <span>Free Fire Tools</span>
+        <span aria-hidden="true">/</span>
+        <span class="fft-crumb-now" aria-current="page">Player Card Maker</span>
+      </nav>
+    </div>
+    <span class="fft-pill">● Free Tool • Free Fire</span>
+    <h1>Free Fire <span class="tool-grad">Player Card</span> Maker</h1>
     <p class="fft-lead">UID দিন, পছন্দের ব্যাকগ্রাউন্ড আর স্টাইল বেছে নিন — আপনার নাম, লেভেল, লাইক, BR/CS র‍্যাংক ও গিল্ড দিয়ে সুন্দর প্লেয়ার কার্ড তৈরি হয়ে যাবে। কার্ডের কোণায় BD21 Hasan-এর ছোট লোগো থাকবে।</p>
-    <p class="fft-byline">By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
+    <p class="fft-byline"><img src="data:image/jpeg;base64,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" alt="" width="24" height="24"> By <strong>BD21 Hasan</strong> · 100% free, no password needed</p>
 
     <div class="pc-card">
       <form id="pcForm" novalidate>
@@ -2239,6 +2492,10 @@
             <p>Enter your UID — we load your public profile onto the card.</p>
           </div>
           <span class="fft-free">100% FREE</span>
+        </div>
+        <div class="pc-step-head">
+          <span class="pc-step-num" aria-hidden="true">1</span>
+          <div><strong>UID দিন</strong><span class="pc-step-sub">আপনার Free Fire UID লিখে Make Card চাপুন — পাসওয়ার্ড লাগবে না।</span></div>
         </div>
         <div class="pc-panel">
           <div class="field">
@@ -2253,7 +2510,10 @@
         </div>
       </form>
 
-      <p class="pc-group-label" id="pcBgLabel">Background — ব্যাকগ্রাউন্ড বেছে নিন</p>
+      <div class="pc-step-head">
+        <span class="pc-step-num" aria-hidden="true">2</span>
+        <div><strong id="pcBgLabel">Background — ব্যাকগ্রাউন্ড বেছে নিন</strong><span class="pc-step-sub">পছন্দের রঙ বেছে নিন, অথবা Upload দিয়ে নিজের ছবি দিন।</span></div>
+      </div>
       <div class="pc-bg-grid" role="group" aria-labelledby="pcBgLabel" id="pcBgGrid">
         <button type="button" class="pc-bg-btn" data-pc-bg="squad" aria-pressed="true">Squad</button>
         <button type="button" class="pc-bg-btn" data-pc-bg="violet" aria-pressed="false">Violet</button>
@@ -2265,13 +2525,21 @@
       </div>
       <input type="file" id="pcUploadInput" accept="image/*" hidden aria-label="নিজের ব্যাকগ্রাউন্ড ছবি আপলোড করুন">
 
-      <p class="pc-group-label" id="pcStyleLabel">Card Style — কার্ডের স্টাইল</p>
+      <div class="pc-step-head">
+        <span class="pc-step-num" aria-hidden="true">3</span>
+        <div><strong id="pcStyleLabel">Card Style — কার্ডের স্টাইল</strong><span class="pc-step-sub">Classic, Centered বা Banner — যেটা ভালো লাগে বেছে নিন।</span></div>
+      </div>
       <div class="pc-style-row" role="group" aria-labelledby="pcStyleLabel" id="pcStyleRow">
         <button type="button" class="pc-style-btn" data-pc-style="classic" aria-pressed="true">Classic</button>
         <button type="button" class="pc-style-btn" data-pc-style="centered" aria-pressed="false">Centered</button>
         <button type="button" class="pc-style-btn" data-pc-style="banner" aria-pressed="false">Banner</button>
       </div>
 
+      <div class="pc-step-head">
+        <span class="pc-step-num" aria-hidden="true">4</span>
+        <div><strong>Preview — আপনার কার্ড</strong><span class="pc-step-sub">কার্ড তৈরি হলে নিচ থেকে PNG ডাউনলোড বা শেয়ার করুন।</span></div>
+        <span class="pc-step-size">PNG · 1200 × 630</span>
+      </div>
       <div class="pc-preview-wrap">
         <div class="pc-preview bg-squad style-classic" id="pcPreview" role="img" aria-label="Player card preview — UID দিয়ে কার্ড বানালে এখানে আপনার তথ্য দেখাবে">
           <div class="pc-top">
@@ -2301,7 +2569,27 @@
         <button type="button" class="pc-download" id="pcDownloadBtn" disabled>⬇ Download PNG</button>
         <button type="button" class="pc-share" id="pcShareBtn" disabled>Share Card</button>
       </div>
-      <p class="pc-hint">কার্ড তৈরি হলে Download PNG (1200 × 630) দিয়ে ছবি সেভ করুন, অথবা Share করে বন্ধুদের পাঠান। নিজের ছবি ব্যাকগ্রাউন্ড হিসেবে দিতে Upload বেছে নিন।</p>
+      <p class="pc-hint">💡 কার্ড তৈরি হলে <strong>Download PNG</strong> (1200 × 630) দিয়ে ছবি সেভ করুন, অথবা <strong>Share</strong> করে বন্ধুদের পাঠান। নিজের ছবি ব্যাকগ্রাউন্ড হিসেবে দিতে ধাপ ২-এ Upload বেছে নিন।</p>
+    </div>
+
+    <div class="fft-need tool-cross-checker">
+      <span class="fft-need-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+      <div class="fft-need-text">
+        <p class="fft-need-kicker">FREE TOOL</p>
+        <h2>FF ID Checker</h2>
+        <p>টপ-আপের আগে UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ডের পুরো তথ্য চেক করে নিন।</p>
+      </div>
+      <button type="button" class="fft-need-btn" data-open-checker>UID চেক করুন →</button>
+    </div>
+
+    <div class="fft-need">
+      <span class="fft-need-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l3.5 5.5L12 21 2.5 8.5z"/><path d="M2.5 8.5h19M12 21L8.5 8.5 12 3l3.5 5.5L12 21"/></svg></span>
+      <div class="fft-need-text">
+        <p class="fft-need-kicker">NEED DIAMONDS?</p>
+        <h2>Top up Free Fire diamonds</h2>
+        <p>শুধু Player ID দিয়েই টপ-আপ করুন, পাসওয়ার্ড লাগবে না। BD21 Hasan-এ Diamond প্যাকেজ মাত্র ৳25 থেকে — bKash / Nagad / Rocket-এ পেমেন্ট করুন।</p>
+      </div>
+      <button type="button" class="fft-need-btn" data-open-product="75" data-ff-group="diamond">◆ Diamond Top Up →</button>
     </div>
   </div>
 </div>
@@ -2860,6 +3148,7 @@
       showOnlyView(state.view);
     }
     if (state.view === 'home' && state.section === 'sec-faq' && typeof setFaqOpen === 'function') setFaqOpen(true);
+    if (state.view === 'home' && typeof openOfferForSection === 'function') openOfferForSection(state.section);
     if (typeof state.scroll === 'number') {
       window.scrollTo(0, state.scroll);
     } else if (state.view === 'home' && state.section && state.section !== 'home') {
@@ -2892,8 +3181,53 @@
     });
   }
 
+  /* Offers & Benefits option cards, like Free Fire Bangladesh:
+     tap an offer to open only that offer under its card. */
+  var OFFER_GO = {
+    coupon: ['কুপন দেখুন ↓', 'View Coupon ↓'],
+    spin: ['Spin খুলুন ↓', 'Open Spin ↓'],
+    refer: ['Link দেখুন ↓', 'View Link ↓']
+  };
+  function setOfferOpen(name, open) {
+    var card = document.querySelector('[data-open-offer="' + name + '"]');
+    var panel = document.getElementById(name + 'Panel');
+    if (!card || !panel) return;
+    if (open && card.hidden) return; /* e.g. Spin turned off in Admin */
+    panel.hidden = !open;
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    card.classList.toggle('offer-open', !!open);
+    var go = card.querySelector('.opt-go');
+    if (go) {
+      var en = document.documentElement.lang === 'en';
+      var label = OFFER_GO[name] || ['দেখুন ↓', 'View ↓'];
+      go.textContent = open ? (en ? 'Close ↑' : 'বন্ধ করুন ↑') : label[en ? 1 : 0];
+    }
+  }
+  function openOffer(name) {
+    ['coupon', 'spin', 'refer'].forEach(function (n) { setOfferOpen(n, n === name); });
+  }
+  function openOfferForSection(sectionId) {
+    var map = { couponCard: 'coupon', spinCard: 'spin', referCard: 'refer' };
+    if (map[sectionId]) openOffer(map[sectionId]);
+  }
+  function refreshOfferLabels() {
+    ['coupon', 'spin', 'refer'].forEach(function (n) {
+      var panel = document.getElementById(n + 'Panel');
+      if (panel) setOfferOpen(n, !panel.hidden);
+    });
+  }
+  document.querySelectorAll('[data-open-offer]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var name = card.getAttribute('data-open-offer');
+      var panel = document.getElementById(name + 'Panel');
+      if (panel && !panel.hidden) setOfferOpen(name, false);
+      else openOffer(name);
+    });
+  });
+
   function goHome(sectionId) {
     if (sectionId === 'sec-faq') setFaqOpen(true);
+    openOfferForSection(sectionId);
     navPush({ view: 'home', section: sectionId || 'home' });
     checkerView.hidden = true;
     playerCardView.hidden = true;
@@ -5762,7 +6096,7 @@
      restored when no live packages exist. */
   var homeOptionOriginals = {};
   document.querySelectorAll('.ff-option').forEach(function (card) {
-    if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard') || card.hasAttribute('data-open-faq')) return;
+    if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard') || card.hasAttribute('data-open-faq') || card.hasAttribute('data-open-offer')) return;
     var gid = card.getAttribute('data-ff-group');
     var count = card.querySelector('.opt-count');
     var sub = card.querySelector('.opt-sub');
@@ -5779,6 +6113,7 @@
     /* Admin-created option cards are rebuilt from live packages each time. */
     document.querySelectorAll('.ff-option.custom-option').forEach(function (card) { card.remove(); });
     document.querySelectorAll('.ff-option').forEach(function (card) {
+      if (card.hasAttribute('data-open-offer')) return; /* offer cards keep their own show/hide (Spin on/off) */
       if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard') || card.hasAttribute('data-open-faq')) { card.hidden = false; return; }
       var gid = card.getAttribute('data-ff-group');
       var count = card.querySelector('.opt-count');
@@ -6708,6 +7043,7 @@
     document.querySelectorAll('[data-bn][data-en]').forEach(function (node) {
       node.textContent = node.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     });
+    if (typeof refreshOfferLabels === 'function') refreshOfferLabels();
     var b = document.getElementById('langToggle');
     if (b) b.textContent = siteLang === 'en' ? 'বাংলা' : 'EN';
   }
@@ -6994,12 +7330,10 @@
   }
   function applySpinConfig() {
     var card = document.getElementById('spinCard');
-    var grid = document.getElementById('offersGrid');
     if (card) card.hidden = !spinConfig.enabled;
-    if (grid) {
-      grid.classList.toggle('cols3', spinConfig.enabled);
-      grid.classList.toggle('cols2', !spinConfig.enabled);
-    }
+    var spinOption = document.querySelector('[data-open-offer="spin"]');
+    if (spinOption) spinOption.hidden = !spinConfig.enabled;
+    if (!spinConfig.enabled && typeof setOfferOpen === 'function') setOfferOpen('spin', false);
     var title = document.getElementById('offersTitle');
     var sub = document.getElementById('offersSub');
     if (title) {
@@ -7009,11 +7343,11 @@
     }
     if (sub) {
       sub.setAttribute('data-bn', spinConfig.enabled
-        ? 'কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।'
-        : 'কুপন কোডে ছাড় নিন, বন্ধুকে invite করে বোনাস পান।');
+        ? 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।'
+        : 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, বন্ধুকে invite করে বোনাস পান।');
       sub.setAttribute('data-en', spinConfig.enabled
-        ? 'Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends.'
-        : 'Save with coupon codes and earn a bonus by inviting friends.');
+        ? 'Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends.'
+        : 'Tap an offer option — save with coupon codes and earn a bonus by inviting friends.');
       sub.textContent = sub.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     }
     var desc = document.getElementById('spinDesc');
@@ -7643,7 +7977,7 @@
   var LIVE_OFFERS = [
     { icon: '💎', title: '115 Diamond মাত্র ৳85', text: 'BD21OFF5 কুপনে আরও ৫% ছাড় — এখনই অর্ডার করুন!', target: 'diamond' },
     { icon: '👑', title: 'Weekly Membership ৳165', text: 'Monthly মাত্র ৳800 — পেমেন্টের পর দ্রুত ডেলিভারি।', target: 'membership' },
-    { icon: '🎡', title: 'Spin & Win — প্রতিদিন ফ্রি', text: 'Spin করে ডিসকাউন্ট কুপন জিতুন!', target: 'sec-offers', spin: true },
+    { icon: '🎡', title: 'Spin & Win — প্রতিদিন ফ্রি', text: 'Spin করে ডিসকাউন্ট কুপন জিতুন!', target: 'spinCard', spin: true },
     { icon: '💰', title: 'Wallet ব্যালান্স সুবিধা', text: 'আগে ব্যালান্স Add রাখলে TrxID ছাড়াই অর্ডার করা যায়।', target: 'sec-track' },
     { icon: '❤️', title: '100 Like মাত্র ৳15 থেকে', text: 'BD Server Like Top Up — UID দিলেই Like বাড়বে।', target: 'like' }
   ];
