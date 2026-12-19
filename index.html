@@ -123,6 +123,7 @@
   /* ---------- Sections & product cards ---------- */
   section.block { margin-top: 42px; scroll-margin-top: 86px; }
   #sec-ffbd { margin-top: 18px; }
+  #sec-ffbd + .pay-strip { margin-top: 24px; }
   .sec-head { border-left: 4px solid #7c4dff; padding-left: 14px; margin-bottom: 18px; }
   .sec-head h2 { margin: 0; font-size: clamp(21px, 3vw, 27px); font-weight: 800; }
   .sec-head p { margin: 4px 0 0; color: #b9bde0; font-size: 14.5px; }
@@ -841,7 +842,11 @@
   @media (min-width: 1020px) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr; } .footer-col.stay { grid-row: auto; } }
 
   /* ---------- Support / modal / promo ---------- */
-  .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+  /* Only the actual floating controls catch taps — the transparent gaps
+     between them pass through to the page underneath. */
+  .support-wrap .support-panel, .support-wrap .chat-fab, .support-wrap .pwa-install,
+  .support-wrap .support-label, .support-wrap .support-fab { pointer-events: auto; }
   body.in-product .support-wrap { bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   .support-panel { width: min(330px, calc(100vw - 32px)); background: #fff; color: #1c2230; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; }
   .support-panel header { background: #5b3df0; color: #fff; padding: 14px 16px; font-weight: 700; font-size: 15px; }
@@ -1842,30 +1847,6 @@
         <button class="car-btn next" id="carNext" type="button" aria-label="Next slide">›</button>
         <div class="car-dots" id="carDots"></div>
       </div>
-      <div class="pay-strip" aria-label="Payment methods">
-        <span class="pay-chip"><i style="background:#e2136e"></i>bKash</span>
-        <span class="pay-chip"><i style="background:#f6921e"></i>Nagad</span>
-        <span class="pay-chip"><i style="background:#8c3494"></i>Rocket</span>
-        <span class="pay-chip"><i style="background:#0057b8"></i>Upay</span>
-        <span class="pay-chip"><i style="background:#f0b90b"></i>Binance</span>
-        <span class="pay-chip"><i style="background:#22c55e"></i>Fast Delivery</span>
-      </div>
-      <div class="trust-strip" aria-label="Trust badges">
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🛡️</span><span><strong data-bn="১০০% নিরাপদ" data-en="100% Safe">১০০% নিরাপদ</strong><span data-bn="UID Verify করে ডেলিভারি" data-en="UID-verified delivery">UID Verify করে ডেলিভারি</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">⚡</span><span><strong data-bn="দ্রুত ডেলিভারি" data-en="Fast Delivery">দ্রুত ডেলিভারি</strong><span data-bn="পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব" data-en="As fast as possible after payment">পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span>bKash • Nagad • Rocket • Upay</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🎧</span><span><strong data-bn="লাইভ সাপোর্ট" data-en="Live Support">লাইভ সাপোর্ট</strong><span data-bn="প্রতিদিন সকাল ১১টা – রাত ১০টা" data-en="Every day 11 AM – 10 PM">প্রতিদিন সকাল ১১টা – রাত ১০টা</span></span></div>
-      </div>
-      <div class="countdown-bar" aria-label="Offer countdown">
-        <div><div class="cd-title">⏰ <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div>
-        <div class="cd-sub" data-bn="BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!" data-en="5% off with BD21OFF5 + Spin &amp; Win discount — order before midnight!">BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!</div></div>
-        <div class="cd-clock" role="timer" aria-label="Countdown timer">
-          <div class="cd-unit"><b id="cdH">--</b><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span></div>
-          <div class="cd-unit"><b id="cdM">--</b><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span></div>
-          <div class="cd-unit"><b id="cdS">--</b><span data-bn="সেকেন্ড" data-en="SECONDS">সেকেন্ড</span></div>
-        </div>
-        <button class="cd-cta" type="button" data-open-product="75" data-ff-group="diamond" data-bn="এখনই অর্ডার করুন" data-en="Order Now">এখনই অর্ডার করুন</button>
-      </div>
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
@@ -1886,6 +1867,30 @@
       </div>
     </section>
 
+    <div class="pay-strip" aria-label="Payment methods">
+      <span class="pay-chip"><i style="background:#e2136e"></i>bKash</span>
+      <span class="pay-chip"><i style="background:#f6921e"></i>Nagad</span>
+      <span class="pay-chip"><i style="background:#8c3494"></i>Rocket</span>
+      <span class="pay-chip"><i style="background:#0057b8"></i>Upay</span>
+      <span class="pay-chip"><i style="background:#f0b90b"></i>Binance</span>
+      <span class="pay-chip"><i style="background:#22c55e"></i>Fast Delivery</span>
+    </div>
+    <div class="trust-strip" aria-label="Trust badges">
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🛡️</span><span><strong data-bn="১০০% নিরাপদ" data-en="100% Safe">১০০% নিরাপদ</strong><span data-bn="UID Verify করে ডেলিভারি" data-en="UID-verified delivery">UID Verify করে ডেলিভারি</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">⚡</span><span><strong data-bn="দ্রুত ডেলিভারি" data-en="Fast Delivery">দ্রুত ডেলিভারি</strong><span data-bn="পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব" data-en="As fast as possible after payment">পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span>bKash • Nagad • Rocket • Upay</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🎧</span><span><strong data-bn="লাইভ সাপোর্ট" data-en="Live Support">লাইভ সাপোর্ট</strong><span data-bn="প্রতিদিন সকাল ১১টা – রাত ১০টা" data-en="Every day 11 AM – 10 PM">প্রতিদিন সকাল ১১টা – রাত ১০টা</span></span></div>
+    </div>
+    <div class="countdown-bar" aria-label="Offer countdown">
+      <div><div class="cd-title">⏰ <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div>
+      <div class="cd-sub" data-bn="BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!" data-en="5% off with BD21OFF5 + Spin &amp; Win discount — order before midnight!">BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!</div></div>
+      <div class="cd-clock" role="timer" aria-label="Countdown timer">
+        <div class="cd-unit"><b id="cdH">--</b><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span></div>
+        <div class="cd-unit"><b id="cdM">--</b><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span></div>
+        <div class="cd-unit"><b id="cdS">--</b><span data-bn="সেকেন্ড" data-en="SECONDS">সেকেন্ড</span></div>
+      </div>
+      <button class="cd-cta" type="button" data-open-product="75" data-ff-group="diamond" data-bn="এখনই অর্ডার করুন" data-en="Order Now">এখনই অর্ডার করুন</button>
+    </div>
 
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
       <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার, কুপন ও Spin &amp; Win" data-en="🎁 Offers, Coupons &amp; Spin &amp; Win">🎁 অফার, কুপন ও Spin &amp; Win</h2><p data-bn="কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
@@ -6673,17 +6678,8 @@
       menuPanel.appendChild(row);
     }
     menuItem('🏠', mt('হোম', 'Home'), 'BD21 Hasan Top Up', function () { goHome('home'); });
-    var shopGroups = ffGroups();
-    if (shopGroups.length) menuHead(mt('🛒 Shop — সব অপশন', '🛒 Shop — All Options'));
-    shopGroups.forEach(function (g) {
-      var prices = g.packs.map(function (p) { return p.price; }).filter(function (v) { return v > 0; });
-      var min = prices.length ? Math.min.apply(null, prices) : 0;
-      var icon = g.icon || g.title.split(' ')[0];
-      var label = g.title.slice(icon.length).trim() || g.productName;
-      menuItem(icon, label,
-        mt('From ', 'From ') + taka(min),
-        function () { openProduct(g.productId, g.id); });
-    });
+    /* কেনাকাটা (Shop) section removed from the customer menu at the
+       owner's request — shop options stay on the homepage cards. */
     menuHead(mt('🧰 ফ্রি টুলস', '🧰 Free Tools'));
     menuItem('🔍', 'FF ID Checker', mt('UID দিয়ে প্লেয়ারের তথ্য চেক করুন', 'Check player info by UID'), openChecker);
     menuItem('🪪', 'Player Card Maker', mt('UID দিয়ে প্লেয়ার কার্ড বানান', 'Make a player card by UID'), openPlayerCard);
@@ -6705,23 +6701,10 @@
     if (isAdmin()) {
       menuItem('🛠️', 'Admin Panel', mt('অর্ডার, প্যাকেজ, NOTICE, Spin সেটিংস', 'Orders, packages, NOTICE, Spin settings'), openAdmin, 'admin');
     }
-    menuHead(mt('⚙️ সেটিংস ও সাপোর্ট', '⚙️ Settings & Support'));
-    menuItem('🌐', mt('Language: English করুন', 'ভাষা: বাংলা করুন'), mt('Site-এর ভাষা বদলান', 'Switch site language'), function () {
-      document.getElementById('langToggle').click();
-      openMenu();
-    });
-    var isLight = document.body.classList.contains('light');
-    menuItem(isLight ? '🌙' : '☀️',
-      isLight ? mt('Dark Mode করুন', 'Switch to Dark Mode') : mt('Light Mode করুন', 'Switch to Light Mode'),
-      mt('Site-এর থিম বদলান', 'Switch site theme'), function () {
-        document.getElementById('themeToggle').click();
-        openMenu();
-      });
-    menuLink('💬', mt('WhatsApp সাপোর্ট', 'WhatsApp Support'), 'Abu Hasan', 'https://wa.me/AbuHasan.ce?s=t');
-    menuLink('✈️', 'Telegram', '@bd21hasan1', 'https://t.me/bd21hasan1');
-    menuLink('📘', 'Facebook', 'bd21hasan', 'https://www.facebook.com/bd21hasan');
-    menuLink('▶️', 'YouTube', '@bd21hasan', 'https://youtube.com/@bd21hasan?si=NczaW9hmkotupZ8F');
-    if (u) menuItem('🚪', mt('লগআউট', 'Log Out'), u.email, logout, 'danger');
+    /* সাপোর্ট ও তথ্য (Settings & Support) section removed from the
+       customer menu at the owner's request — language/theme toggles
+       stay in the header, support/social links stay in the footer,
+       and Log Out stays in the account area. */
   }
   menuBtn.addEventListener('click', function (e) {
     e.stopPropagation();
