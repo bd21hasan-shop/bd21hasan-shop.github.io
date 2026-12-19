@@ -1872,31 +1872,31 @@
       <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>পছন্দের অপশনে ক্লিক করুন — শুধু সেই প্যাকেজগুলোই দেখাবে। UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
       <div class="ff-options">
         <button class="ff-option wide" type="button" data-open-product="75" data-ff-group="diamond" aria-label="Diamond Packages — ডায়মন্ড প্যাকেজ দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">💎</span><span class="opt-count">14টি প্যাকেজ</span></span>
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">💎</span></span>
           <h3>Diamond Packages</h3>
           <p class="opt-sub">ডায়মন্ড প্যাকেজ — 25 থেকে 10120 Diamond, যেমন 115 Diamond মাত্র ৳85</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳25</strong></span><span class="opt-go">দেখুন →</span></span>
         </button>
         <button class="ff-option wide" type="button" data-open-product="105" data-ff-group="membership" aria-label="Weekly / Monthly Membership — সাবস্ক্রিপশন দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👑</span><span class="opt-count">7টি প্যাকেজ</span></span>
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👑</span></span>
           <h3>Weekly / Monthly Membership</h3>
           <p class="opt-sub">সাবস্ক্রিপশন — Weekly ৳165, Monthly ৳800</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳165</strong></span><span class="opt-go">দেখুন →</span></span>
         </button>
         <button class="ff-option third" type="button" data-open-product="127" data-ff-group="levelup" aria-label="Level Up Pass দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span><span class="opt-count">7টি প্যাকেজ</span></span>
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span></span>
           <h3>Level Up Pass</h3>
           <p class="opt-sub">Level 6–30, All Level মাত্র ৳420</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">দেখুন →</span></span>
         </button>
         <button class="ff-option third" type="button" data-open-product="210" data-ff-group="airdrop" aria-label="Airdrop Top Up দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🪂</span><span class="opt-count">2টি প্যাকেজ</span></span>
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🪂</span></span>
           <h3>Airdrop Top Up</h3>
           <p class="opt-sub">0.99$ ও 1.99$ Airdrop</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳150</strong></span><span class="opt-go">দেখুন →</span></span>
         </button>
         <button class="ff-option third" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span><span class="opt-count">6টি প্যাকেজ</span></span>
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span></span>
           <h3>Like Top Up (BD Server)</h3>
           <p class="opt-sub">100 Like মাত্র ৳15 থেকে</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">দেখুন →</span></span>
@@ -5668,7 +5668,6 @@
       card.hidden = false;
       var prices = group.packs.map(function (pk) { return pk.price; })
         .filter(function (v) { return v > 0; });
-      if (count) count.textContent = group.packs.length + 'টি প্যাকেজ';
       var def = pkgGroupById(gid);
       if (sub && def) sub.textContent = def.liveSub +
         (group.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : '');
@@ -5693,7 +5692,6 @@
         card.style.setProperty('--accent-soft', 'rgba(124,58,237,.16)');
         var top = el('span', 'opt-top');
         top.appendChild(el('span', 'opt-icon', g.icon));
-        top.appendChild(el('span', 'opt-count', group.packs.length + 'টি প্যাকেজ'));
         card.appendChild(top);
         card.appendChild(el('h3', '', g.name));
         card.appendChild(el('p', 'opt-sub', g.name + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন' +
@@ -6668,7 +6666,7 @@
       var icon = g.icon || g.title.split(' ')[0];
       var label = g.title.slice(icon.length).trim() || g.productName;
       menuItem(icon, label,
-        g.packs.length + mt('টি প্যাকেজ · From ', ' packages · From ') + taka(min),
+        mt('From ', 'From ') + taka(min),
         function () { openProduct(g.productId, g.id); });
     });
     menuHead(mt('🧰 ফ্রি টুলস', '🧰 Free Tools'));
